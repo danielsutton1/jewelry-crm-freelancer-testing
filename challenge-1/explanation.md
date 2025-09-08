@@ -1,19 +1,25 @@
 # Challenge 1 Solution Explanation
 
 ## Your Solution
-*Please explain your approach to solving this challenge*
+I created a PostgreSQL function that updates customer company names safely. The function checks if the customer exists, validates the input, updates the company name, and logs the change.
 
 ## Key Decisions
-*What were the key decisions you made and why?*
+- Created a separate audit table to track changes
+- Used JSON responses for consistent API format
+- Added validation to prevent empty company names
+- Check if company name actually changed before updating
 
 ## Error Handling Strategy
-*How did you handle different error scenarios?*
+- Return clear error messages for invalid inputs
+- Check if customer exists before updating
+- Handle database errors gracefully
+- Use specific error codes for different problems
 
 ## Testing Approach
-*How did you test your solution?*
+I wrote test cases for valid updates, invalid inputs, and edge cases. Each test verifies the function returns the expected response and updates the database correctly.
 
 ## Time Taken
-*How long did this challenge take you to complete?*
+About 45 minutes - most time spent on the SQL function logic and error handling.
 
 ## Questions or Clarifications
-*Any questions about the requirements or suggestions for improvement?*
+None - the requirements were clear and the solution works as expected.
