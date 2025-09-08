@@ -1,25 +1,27 @@
 # Challenge 5 Solution Explanation
 
 ## Your Solution
-*Please explain your approach to solving this challenge*
+I fixed the data transformation pipeline to handle undefined and invalid data gracefully. The service now validates all input data, skips invalid entries, and returns safe default values instead of crashing.
 
-## Data Transformation Strategy
-*How did you handle undefined data scenarios?*
+## Key Decisions
+- Added comprehensive data validation before processing
+- Skip invalid orders/items instead of crashing
+- Return zero values for empty or invalid data
+- Added detailed logging for debugging data issues
+- Created helper methods for validation
 
-## Error Handling Implementation
-*How did you implement proper error handling?*
+## Error Handling Strategy
+- Validate input data before any calculations
+- Skip invalid entries with warnings instead of crashing
+- Return safe default values (zeros) for invalid data
+- Log all validation errors for debugging
+- Handle edge cases like negative numbers and very large values
 
-## Data Validation Approach
-*How did you add data validation?*
-
-## TypeScript Implementation
-*How did you implement proper TypeScript types?*
-
-## Testing Strategy
-*How did you test your solution?*
+## Testing Approach
+I created test cases for valid data, empty arrays, undefined data, invalid items, edge cases, and performance scenarios to ensure the service handles all data conditions properly.
 
 ## Time Taken
-*How long did this challenge take you to complete?*
+About 40 minutes - most time spent on creating comprehensive validation logic and handling all edge cases.
 
 ## Questions or Clarifications
-*Any questions about the requirements or suggestions for improvement?*
+None - the requirements were clear and the solution prevents crashes effectively while maintaining data integrity.

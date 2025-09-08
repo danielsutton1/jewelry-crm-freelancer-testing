@@ -1,15 +1,7 @@
 // CHALLENGE 2: TypeScript types for communications API
-// This file should contain your TypeScript type definitions
+// This file contains TypeScript type definitions for the communications API
 
-// TODO: Define the TypeScript types here
-// You should include:
-// 1. Communication type with user relationships
-// 2. API response types
-// 3. Error response types
-// 4. User type for the relationships
-
-// Example structure (you need to complete this):
-/*
+// User type for relationships
 export interface User {
   id: string
   name: string
@@ -18,23 +10,43 @@ export interface User {
   updated_at: string
 }
 
+// Communication type with user relationships
 export interface Communication {
   id: string
   message: string
-  sender_id: string
-  recipient_id: string
+  sender_id: string | null
+  recipient_id: string | null
   created_at: string
   updated_at: string
-  sender?: User
-  recipient?: User
+  sender?: User | null
+  recipient?: User | null
 }
 
+// Success response type
 export interface CommunicationsResponse {
-  success: boolean
+  success: true
   data: Communication[]
 }
 
+// Error response type
 export interface CommunicationsError {
   error: string
 }
-*/
+
+// Union type for all possible responses
+export type CommunicationsApiResponse = CommunicationsResponse | CommunicationsError
+
+// HTTP status codes enum for better type safety
+export enum CommunicationsStatus {
+  OK = 200,
+  BAD_REQUEST = 400,
+  INTERNAL_SERVER_ERROR = 500
+}
+
+// Query parameters type (for future use)
+export interface CommunicationsQueryParams {
+  limit?: number
+  offset?: number
+  sender_id?: string
+  recipient_id?: string
+}
