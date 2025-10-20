@@ -25,7 +25,7 @@ _How did you handle different error scenarios?_
 
 _How did you test your solution?_
 
-Created 8 test cases covering:
+Created 5 test cases covering:
 
 - Valid update
 - Invalid customer ID
