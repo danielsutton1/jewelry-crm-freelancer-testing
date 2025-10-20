@@ -9,16 +9,30 @@
 // 4. Success response types
 
 // Example structure (you need to complete this):
-/*
 export interface UpdateCustomerCompanyParams {
-  // Define the parameters here
+  company_name: string;
+  customer_id: string; // UUID as string
 }
 
-export interface UpdateCustomerCompanyResponse {
-  // Define the response type here
+export interface UpdateCustomerCompanyData {
+  customer_id: string;
+  old_company: string | null;
+  new_company: string;
+  rows_affected: number;
 }
 
-export interface UpdateCustomerCompanyError {
-  // Define the error type here
+export interface UpdateCustomerCompanySuccessResponse {
+  success: true;
+  message: string;
+  data: UpdateCustomerCompanyData;
 }
-*/
+
+export interface UpdateCustomerCompanyErrorResponse {
+  success: false;
+  error: string;
+  code: "INVALID_INPUT" | "CUSTOMER_NOT_FOUND" | "DATABASE_ERROR";
+}
+
+export type UpdateCustomerCompanyResponse =
+  | UpdateCustomerCompanySuccessResponse
+  | UpdateCustomerCompanyErrorResponse;
