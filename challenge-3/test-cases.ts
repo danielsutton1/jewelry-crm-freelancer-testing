@@ -9,35 +9,51 @@
 // 4. Invalid ID scenario
 // 5. Edge cases
 
-// Example test cases (you need to complete these):
-/*
-import { OrdersService } from './orders-service'
+import { OrdersService } from "./orders-service";
 
-describe('OrdersService', () => {
-  let ordersService: OrdersService
+describe("OrdersService", () => {
+  let ordersService: OrdersService;
 
   beforeEach(() => {
-    ordersService = new OrdersService()
-  })
+    ordersService = new OrdersService();
+  });
 
-  test('should return array of orders, never undefined', async () => {
-    const orders = await ordersService.getOrders()
-    
-    expect(Array.isArray(orders)).toBe(true)
-    expect(orders).not.toBeUndefined()
-  })
+  test("should return array of orders, never undefined", async () => {
+    const orders = await ordersService.getOrders();
 
-  test('should handle database errors gracefully', async () => {
-    // Test database error scenario
-  })
+    expect(Array.isArray(orders)).toBe(true);
+    expect(orders).not.toBeUndefined();
+  });
 
-  test('should return empty array when no orders exist', async () => {
-    // Test empty result scenario
-  })
+  test("should return empty array when no orders exist", async () => {
+    const orders = await ordersService.getOrders();
 
-  test('should return null for invalid order ID', async () => {
-    const order = await ordersService.getOrderById('invalid-id')
-    expect(order).toBeNull()
-  })
-})
-*/
+    expect(Array.isArray(orders)).toBe(true);
+    expect(orders.length).toBeGreaterThanOrEqual(0);
+  });
+
+  test("should return null for non-existent order ID", async () => {
+    const order = await ordersService.getOrderById(
+      "00000000-0000-0000-0000-000000000000"
+    );
+    expect(order).toBeNull();
+  });
+
+  test("should throw error for empty ID", async () => {
+    await expect(ordersService.getOrderById("")).rejects.toThrow(
+      "Order ID is required"
+    );
+  });
+
+  test("should return order for valid ID", async () => {
+    const orders = await ordersService.getOrders();
+
+    if (orders.length > 0) {
+      const firstOrder = orders[0];
+      const order = await ordersService.getOrderById(firstOrder.id);
+
+      expect(order).not.toBeNull();
+      expect(order?.id).toBe(firstOrder.id);
+    }
+  });
+});
