@@ -8,33 +8,37 @@
 // 3. Error response types
 // 4. User type for the relationships
 
-// Example structure (you need to complete this):
-/*
 export interface User {
-  id: string
-  name: string
-  email: string
-  created_at: string
-  updated_at: string
+  id: string;
+  name: string;
+  email: string;
+  created_at: string;
+  updated_at: string;
 }
+
+export interface UserRelation extends Pick<User, "id" | "name" | "email"> {}
 
 export interface Communication {
-  id: string
-  message: string
-  sender_id: string
-  recipient_id: string
-  created_at: string
-  updated_at: string
-  sender?: User
-  recipient?: User
+  id: string;
+  message: string;
+  created_at: string;
+  updated_at: string;
+  sender: UserRelation | null;
+  recipient: UserRelation | null;
 }
 
-export interface CommunicationsResponse {
-  success: boolean
-  data: Communication[]
+export interface CommunicationsSuccessResponse {
+  success: true;
+  data: Communication[];
+  count: number;
 }
 
-export interface CommunicationsError {
-  error: string
+export interface CommunicationsErrorResponse {
+  success: false;
+  error: string;
+  code: "DATABASE_ERROR" | "NO_DATA" | "INTERNAL_ERROR" | "VALIDATION_ERROR";
 }
-*/
+
+export type CommunicationsResponse =
+  | CommunicationsSuccessResponse
+  | CommunicationsErrorResponse;

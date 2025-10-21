@@ -8,24 +8,11 @@
 // 3. Error types
 // 4. Method parameter types
 
-// Example structure (you need to complete this):
-/*
 export interface Order {
-  id: string
-  customer_id: string
-  total_amount: number
-  status: string
-  created_at: string
-  updated_at: string
+  id: string;
+  customer_id: string;
+  total_amount: number;
+  status: "pending" | "in_progress" | "completed" | "cancelled";
+  created_at: string;
+  updated_at: string;
 }
-
-export interface ServiceResponse<T> {
-  data: T
-  error?: string
-}
-
-export interface ServiceError {
-  message: string
-  code?: string
-}
-*/

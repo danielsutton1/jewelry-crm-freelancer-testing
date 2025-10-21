@@ -8,22 +8,26 @@
 // 3. Error response types
 // 4. Authentication status types
 
-// Example structure (you need to complete this):
-/*
-export interface User {
-  id: string
-  email: string
-  // Add other user properties
+export interface UserData {
+  id: string;
+  user_id: string;
+  data: {
+    preferences: {
+      theme: "dark" | "light" | "auto";
+    };
+  };
 }
 
-export interface ProtectedRouteResponse {
-  success: boolean
-  data?: any
-  error?: string
+export interface ProtectedRouteSuccessResponse {
+  success: true;
+  data: UserData[];
 }
 
-export interface AuthenticationError {
-  error: string
-  status: number
+export interface ProtectedRouteErrorResponse {
+  success: false;
+  error: string;
 }
-*/
+
+export type ProtectedRouteResponse =
+  | ProtectedRouteSuccessResponse
+  | ProtectedRouteErrorResponse;

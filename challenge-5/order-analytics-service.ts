@@ -9,36 +9,72 @@
 // 4. Add TypeScript types
 // 5. Add logging for debugging
 
+import { Order, OrderTotals, OrderStatistics } from "./types";
+
 export class OrderAnalyticsService {
-  async calculateOrderTotals(orders: Order[]): Promise<OrderTotals> {
-    // TODO: Fix this method
-    const totalRevenue = orders.reduce((sum, order) => {
-      return sum + order.items.reduce((itemSum, item) => {
-        return itemSum + (item.price * item.quantity)
-      }, 0)
-    }, 0)
-    
-    // This crashes when orders is undefined
-    const averageOrderValue = totalRevenue / orders.length
-    
-    // This crashes when order.items is undefined
-    const totalItems = orders.reduce((sum, order) => {
-      return sum + order.items.length
-    }, 0)
-    
-    return { totalRevenue, averageOrderValue, totalItems }
+  async calculateOrderTotals(orders?: Order[] | null): Promise<OrderTotals> {
+    if (!orders || !Array.isArray(orders) || orders.length === 0) {
+      return {
+        totalRevenue: 0,
+        averageOrderValue: 0,
+        totalItems: 0,
+      };
+    }
+
+    const totalRevenue = orders.reduce((sum, order): number => {
+      if (!order || !order.items || !Array.isArray(order.items)) {
+        return sum;
+      }
+
+      return (
+        sum +
+        order.items.reduce((itemSum, item): number => {
+          if (
+            !item ||
+            typeof item.price !== "number" ||
+            typeof item.quantity !== "number"
+          ) {
+            return itemSum;
+          }
+          return itemSum + item.price * item.quantity;
+        }, 0)
+      );
+    }, 0);
+
+    const averageOrderValue = totalRevenue / orders.length;
+
+    const totalItems = orders.reduce((sum, order): number => {
+      if (!order || !order.items || !Array.isArray(order.items)) {
+        return sum;
+      }
+      return sum + order.items.length;
+    }, 0);
+
+    return { totalRevenue, averageOrderValue, totalItems };
   }
-  
-  async getOrderStatistics(orders: Order[]): Promise<OrderStatistics> {
-    // TODO: Fix this method
-    // This crashes when orders is undefined
-    const totalOrders = orders.length
-    
-    const statusCounts = orders.reduce((counts, order) => {
-      counts[order.status] = (counts[order.status] || 0) + 1
-      return counts
-    }, {})
-    
-    return { totalOrders, statusCounts }
+
+  async getOrderStatistics(orders?: Order[] | null): Promise<OrderStatistics> {
+    if (!orders || !Array.isArray(orders) || orders.length === 0) {
+      return {
+        totalOrders: 0,
+        statusCounts: {},
+      };
+    }
+
+    const totalOrders = orders.length;
+
+    const statusCounts = orders.reduce(
+      (counts, order): Record<string, number> => {
+        if (!order || !order.status) return counts;
+
+        return {
+          ...counts,
+          [order.status]: (counts[order.status] || 0) + 1,
+        };
+      },
+      {}
+    );
+
+    return { totalOrders, statusCounts };
   }
 }
